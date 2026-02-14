@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>オンライン対戦じゃんけん</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 オンライン対戦じゃんけん</h1>
+        
+        <!-- ルーム選択画面 -->
+        <div id="lobby" class="screen active">
+            <div class="card">
+                <h2>ルームに参加</h2>
+                <input type="text" id="roomId" placeholder="ルームID (例: room123)">
+                <input type="text" id="playerName" placeholder="プレイヤー名">
+                <button id="joinBtn" class="btn btn-primary">参加する</button>
+            </div>
+        </div>
+
+        <!-- 待機画面 -->
+        <div id="waiting" class="screen">
+            <div class="card">
+                <h2>対戦相手を待っています...</h2>
+                <p>ルームID: <strong id="currentRoomId"></strong></p>
+                <p>このIDを友達と共有してください</p>
+                <div class="loader"></div>
+                <button id="cancelBtn" class="btn btn-secondary">キャンセル</button>
+            </div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game" class="screen">
+            <div class="status">
+                <div class="player-info">
+                    <span id="player1Name"></span>
+                    <span id="player1Choice" class="choice-display">?</span>
+                </div>
+                <div class="vs">VS</div>
+                <div class="player-info">
+                    <span id="player2Name"></span>
+                    <span id="player2Choice" class="choice-display">?</span>
+                </div>
+            </div>
+
+            <div id="gameControls" class="game-controls">
+                <h3>手を選んでください</h3>
+                <div class="choices">
+                    <button class="choice-btn" data-choice="rock">✊ グー</button>
+                    <button class="choice-btn" data-choice="paper">✋ パー</button>
+                    <button class="choice-btn" data-choice="scissors">✌️ チョキ</button>
+                </div>
+            </div>
+
+            <div id="result" class="result hidden">
+                <h2 id="resultText"></h2>
+                <button id="playAgainBtn" class="btn btn-primary">もう一度プレイ</button>
+                <button id="leaveRoomBtn" class="btn btn-secondary">ルームを退出</button>
+            </div>
+
+            <div class="score">
+                <div>あなた: <span id="myScore">0</span></div>
+                <div>相手: <span id="opponentScore">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <!-- アプリのJavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
